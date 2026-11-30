@@ -152,9 +152,19 @@ apt-get install -y --no-install-recommends \
 ## During the image build, use master.bioconductor.org rather than the
 ## CloudFront-cached bioconductor.org, which can lag behind for hours around
 ## releases. Scoped to this script; runtime defaults are unchanged.
-export BIOCONDUCTOR_CONFIG_FILE="https://master.bioconductor.org/config.yaml"
+## master.bioconductor.org is not behind a CDN and sometimes times out from
+## CI runners; BiocManager then fails to load. Fall back to bioconductor.org
+## when master does not respond.
+BIOC_BUILD_HOST="https://master.bioconductor.org"
+if ! curl -fsS -o /dev/null --connect-timeout 10 --max-time 30 \
+    --retry 3 --retry-delay 5 --retry-all-errors \
+    "${BIOC_BUILD_HOST}/config.yaml"; then
+    echo "${BIOC_BUILD_HOST} is not responding; using https://bioconductor.org"
+    BIOC_BUILD_HOST="https://bioconductor.org"
+fi
+export BIOCONDUCTOR_CONFIG_FILE="${BIOC_BUILD_HOST}/config.yaml"
 BUILD_RPROFILE=$(mktemp --suffix=.Rprofile)
-echo 'options(BioC_mirror = "https://master.bioconductor.org")' > "$BUILD_RPROFILE"
+echo "options(BioC_mirror = \"${BIOC_BUILD_HOST}\")" > "$BUILD_RPROFILE"
 
 ## Posit Package Manager has no binaries for R-devel, so the devel images
 ## compile every CRAN package (and update) from source. R-universe builds
