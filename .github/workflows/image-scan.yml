@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: ['r-ver', 'bioconductor_docker', 'tidyverse', 'ml-verse', 'shiny']
+        image: ['r-ver', 'bioconductor_docker', 'tidyverse', 'shiny']
 
     name: Scan container images
     runs-on: ubuntu-latest

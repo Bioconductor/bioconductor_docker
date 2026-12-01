@@ -718,6 +718,11 @@ RGLab: wjiang2@fredhutch.org
 * [bioconductor/devel_cytometry2](https://hub.docker.com/r/bioconductor/devel_cytometry2/)
 * [bioconductor/release_cytometry2](https://hub.docker.com/r/bioconductor/release_cytometry2/)
 
+Machine learning stack (built on Rocker's CUDA / `ml-verse` images; last
+built for Bioconductor 3.20, amd64 only)
+
+* [bioconductor/ml-verse](https://hub.docker.com/r/bioconductor/ml-verse/)
+
 First iteration containers
 
 * bioconductor/devel_base
