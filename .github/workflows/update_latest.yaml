@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: ['r-ver', 'bioconductor', 'bioconductor_docker', 'tidyverse', 'ml-verse', 'shiny']
+        image: ['r-ver', 'bioconductor', 'bioconductor_docker', 'tidyverse', 'shiny']
     runs-on: ubuntu-latest
     steps:
     - name: Set defaults for schedule
