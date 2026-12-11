@@ -42,6 +42,7 @@ RUN bash /tmp/install_bioc_sysdeps.sh $BIOCONDUCTOR_VERSION \
     && cat Renviron.bioc | grep -o '^[^#]*' | sed 's/export //g' >>/etc/environment \
     && cat Renviron.bioc >> $R_ENVIRON_SITE \
     && echo BIOCONDUCTOR_VERSION=${BIOCONDUCTOR_VERSION} >> $R_ENVIRON_SITE \
+    && echo R_BIOC_VERSION=${BIOCONDUCTOR_VERSION} >> $R_ENVIRON_SITE \
     && echo BIOCONDUCTOR_DOCKER_VERSION=${BIOCONDUCTOR_DOCKER_VERSION} >> $R_ENVIRON_SITE \
     && echo 'LIBSBML_CFLAGS="-I/usr/include"' >> $R_ENVIRON_SITE \
     && echo 'LIBSBML_LIBS="-lsbml"' >> $R_ENVIRON_SITE \
@@ -78,6 +79,8 @@ ENV LIBSBML_CFLAGS="-I/usr/include"
 ENV LIBSBML_LIBS="-lsbml"
 ENV BIOCONDUCTOR_DOCKER_VERSION=$BIOCONDUCTOR_DOCKER_VERSION
 ENV BIOCONDUCTOR_VERSION=$BIOCONDUCTOR_VERSION
+## utils (and so pak/remotes) otherwise picks the Bioconductor version from the R version
+ENV R_BIOC_VERSION=$BIOCONDUCTOR_VERSION
 ENV BIOCONDUCTOR_NAME="bioconductor_docker_devel-$TARGETARCH"
 
 # Init command for s6-overlay
