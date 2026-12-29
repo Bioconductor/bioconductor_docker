@@ -216,6 +216,12 @@ and is required by the RStudio Docker image. It can be whatever you
 like except it cannot be `rstudio`.  Log in to RStudio with the
 username `rstudio` and whatever password was specified.
 
+Password logins for the `rstudio` system user are disabled in the image.
+When the container starts with the default command, it sets that user's
+password from `PASSWORD` (or to a random one if it is not given). If you add an SSH server to the image, use key-based
+logins or a strong password, since the `rstudio` user's password also applies
+to SSH.
+
 If you want to run RStudio as a user on your host machine, in order to
 read/write files in a host directory, please [read this](https://github.com/rocker-org/rocker/wiki/Sharing-files-with-host-machine).
 
