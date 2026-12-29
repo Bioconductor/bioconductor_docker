@@ -21,7 +21,7 @@ ARG BIOCONDUCTOR_VERSION=3.24
 ##### IMPORTANT ########
 ## The PATCH version number should be incremented each time
 ## there is a change in the Dockerfile.
-ARG BIOCONDUCTOR_PATCH=1
+ARG BIOCONDUCTOR_PATCH=2
 
 ARG BIOCONDUCTOR_DOCKER_VERSION=${BIOCONDUCTOR_VERSION}.${BIOCONDUCTOR_PATCH}
 
@@ -48,6 +48,11 @@ RUN bash /tmp/install_bioc_sysdeps.sh $BIOCONDUCTOR_VERSION \
     && echo 'LIBSBML_LIBS="-lsbml"' >> $R_ENVIRON_SITE \
     && rm -rf Renviron.bioc
 
+## The rocker base ships the rstudio user with the password 'rstudio'. Remove it
+## rather than use 'passwd -l', which 'passwd -u' would undo. At startup, /init
+## sets the password from PASSWORD. r-ver images have no rstudio user.
+RUN if id -u rstudio >/dev/null 2>&1; then usermod -p '*' rstudio; fi
+
 ARG TARGETARCH
 ENV TARGETARCH=${TARGETARCH:-amd64}
 
@@ -56,7 +61,7 @@ COPY --from=base / /
 
 # Reset args in last layer
 ARG BIOCONDUCTOR_VERSION=3.24
-ARG BIOCONDUCTOR_PATCH=1
+ARG BIOCONDUCTOR_PATCH=2
 ARG BIOCONDUCTOR_DOCKER_VERSION=${BIOCONDUCTOR_VERSION}.${BIOCONDUCTOR_PATCH}
 
 LABEL name="bioconductor/bioconductor_docker" \
